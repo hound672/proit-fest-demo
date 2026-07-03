@@ -6,7 +6,8 @@ bin-deps:
 	$(info Installing binary dependencies...)
 	mkdir -p $(LOCAL_BIN)
 	GOBIN=$(LOCAL_BIN) go install google.golang.org/protobuf/cmd/protoc-gen-go@v1.31.0 && \
-    GOBIN=$(LOCAL_BIN) go install google.golang.org/grpc/cmd/protoc-gen-go-grpc@v1.3.0
+    GOBIN=$(LOCAL_BIN) go install google.golang.org/grpc/cmd/protoc-gen-go-grpc@v1.3.0 && \
+    GOBIN=$(LOCAL_BIN) go install github.com/easyp-tech/easyp/cmd/easyp@v0.7.15
 
 .PHONY: gen-proto-protoc
 gen-proto-protoc:
@@ -18,3 +19,7 @@ gen-proto-protoc:
 	api/notes/v1/services.proto \
 	api/notes/v1/messages.proto \
 	proit-fest-service2-demo/api/metrics/v1/metrics.proto
+
+.PHONY: generate
+generate:
+	@$(LOCAL_BIN)/easyp generate

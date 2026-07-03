@@ -8,7 +8,7 @@ import (
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials/insecure"
 
-	pbMetrics "github.com/hound672/proit-fest-demo/pkg/proit-fest-service2-demo/api/metrics/v1"
+	pbMetrics "github.com/hound672/proit-fest-demo/pkg/api/metrics/v1"
 
 	pb "github.com/hound672/proit-fest-demo/pkg/api/notes/v1"
 )

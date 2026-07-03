@@ -47,21 +47,19 @@ func (c *noteAPIClient) GetNote(ctx context.Context, in *NoteRequest, opts ...gr
 }
 
 // NoteAPIServer is the server API for NoteAPI service.
-// All implementations must embed UnimplementedNoteAPIServer
+// All implementations should embed UnimplementedNoteAPIServer
 // for forward compatibility
 type NoteAPIServer interface {
 	GetNote(context.Context, *NoteRequest) (*NoteResponse, error)
-	mustEmbedUnimplementedNoteAPIServer()
 }
 
-// UnimplementedNoteAPIServer must be embedded to have forward compatible implementations.
+// UnimplementedNoteAPIServer should be embedded to have forward compatible implementations.
 type UnimplementedNoteAPIServer struct {
 }
 
 func (UnimplementedNoteAPIServer) GetNote(context.Context, *NoteRequest) (*NoteResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetNote not implemented")
 }
-func (UnimplementedNoteAPIServer) mustEmbedUnimplementedNoteAPIServer() {}
 
 // UnsafeNoteAPIServer may be embedded to opt out of forward compatibility for this service.
 // Use of this interface is not recommended, as added methods to NoteAPIServer will
