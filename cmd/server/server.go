@@ -22,7 +22,10 @@ type server struct {
 func (s *server) GetNote(ctx context.Context, req *pb.NoteRequest) (*pb.NoteResponse, error) {
 	log.Printf("Received note request for id: %s", req.Id)
 
-	s.metricsClient.Create(ctx, &pbMetrics.CreateMetricsRequest{Event: "CREATE_NOTE"})
+	s.metricsClient.Create(ctx, &pbMetrics.CreateMetricsRequest{
+		Event: "CREATE_NOTE",
+		Place: "GetNote",
+	})
 
 	return &pb.NoteResponse{
 		Id:   req.Id,
