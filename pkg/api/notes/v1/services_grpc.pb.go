@@ -2,7 +2,7 @@
 // versions:
 // - protoc-gen-go-grpc v1.3.0
 // - protoc             v5.28.2
-// source: api/notes/v1/notes.proto
+// source: api/notes/v1/services.proto
 
 package v1
 
@@ -105,5 +105,5 @@ var NoteAPI_ServiceDesc = grpc.ServiceDesc{
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
-	Metadata: "api/notes/v1/notes.proto",
+	Metadata: "api/notes/v1/services.proto",
 }

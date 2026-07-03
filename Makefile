@@ -13,4 +13,5 @@ gen-proto-protoc:
 	protoc -I . -I api \
 	--plugin=protoc-gen-go=$(LOCAL_BIN)/protoc-gen-go --go_out=./pkg --go_opt=paths=source_relative \
     --plugin=protoc-gen-go-grpc=$(LOCAL_BIN)/protoc-gen-go-grpc --go-grpc_out=./pkg --go-grpc_opt=paths=source_relative \
-	api/notes/v1/notes.proto
+	api/notes/v1/services.proto \
+    api/notes/v1/messages.proto
