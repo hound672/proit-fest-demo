@@ -4,6 +4,8 @@ option go_package = "github.com/hound672/proit-fest-demo/pkg/api/notes/v1";
 
 package api.notes.v1;
 
+import "google/type/datetime.proto";
+
 message NoteRequest {
   string id = 1;
 };
@@ -11,4 +13,5 @@ message NoteRequest {
 message NoteResponse {
   string id = 2;
   string text = 3;
+  google.type.DateTime created_at = 4;
 };
