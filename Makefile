@@ -23,3 +23,7 @@ gen-proto-protoc:
 .PHONY: generate
 generate:
 	@$(LOCAL_BIN)/easyp generate
+
+.PHONY: breaking
+breaking:
+	@$(LOCAL_BIN)/easyp breaking --against master
