@@ -12,7 +12,3 @@ message NoteResponse {
   string id = 2;
   string text = 3;
 };
-
-service NoteAPI {
-  rpc GetNote(NoteRequest) returns(NoteResponse) {}
-}

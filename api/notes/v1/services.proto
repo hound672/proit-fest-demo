@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+option go_package = "github.com/hound672/proit-fest-demo/pkg/api/notes/v1";
+
+package api.notes.v1;
+
+import "api/notes/v1/messages.proto";
+
+service NoteAPI {
+  rpc GetNote(NoteRequest) returns(NoteResponse) {}
+}
